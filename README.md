@@ -57,4 +57,3 @@ src/app/
 
 `ng build` genera `dist/`. Para servir bajo subruta (como txemaserrano.com):
 `ng build --base-href /angular/trivial/`
-# trivial-pursuit
