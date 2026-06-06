@@ -1,0 +1,79 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+html { color-scheme: dark; }
+
+:root {
+  --tp-blue: #2196f3;
+  --tp-pink: #ec407a;
+  --tp-yellow: #ffca28;
+  --tp-brown: #8d6e63;
+  --tp-green: #43a047;
+  --tp-orange: #ff7043;
+  --tp-purple: #7e57c2;
+  --tp-cyan: #26c6da;
+  --tp-lime: #d4e157;
+
+  --tp-bg: #0b0e1f;
+  --tp-surface: rgba(20, 24, 48, 0.72);
+  --tp-surface-solid: #141830;
+  --tp-text: #f4f6ff;
+  --tp-muted: #9aa0c4;
+}
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  font-family: 'Outfit', system-ui, sans-serif;
+  color: var(--tp-text);
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(126, 87, 194, 0.25), transparent 60%),
+    radial-gradient(1000px 700px at 110% 10%, rgba(33, 150, 243, 0.22), transparent 55%),
+    radial-gradient(900px 600px at 50% 120%, rgba(236, 64, 122, 0.18), transparent 55%),
+    var(--tp-bg);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Textura sutil de grano sobre la "mesa de juego" */
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, .display { font-family: 'Fraunces', Georgia, serif; }
+
+/* Material theme oscuro (Material 18) */
+$tp-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$azure-palette,
+    tertiary: mat.$rose-palette,
+  ),
+  typography: (
+    plain-family: 'Outfit',
+    brand-family: 'Fraunces',
+  ),
+  density: ( scale: 0 ),
+));
+
+:root {
+  @include mat.all-component-themes($tp-theme);
+}
+
+.spacer { flex: 1 1 auto; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.tp-card {
+  background: var(--tp-surface);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
